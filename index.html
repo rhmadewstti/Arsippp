@@ -1,0 +1,1476 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2478c8">
+<title>File Center | Arsip Digital Sekolah</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #2478c8;
+  --blue-dark: #155da5;
+  --cyan: #5bc0de;
+  --bg: #f4f7fb;
+  --text: #243247;
+  --muted: #8292a7;
+  --border: #e7edf4;
+  --yellow: #f4c542;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: Inter, Arial, sans-serif;
+  color: var(--text);
+}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
+.topline {
+  height: 5px;
+  background: linear-gradient(90deg,var(--blue),var(--cyan));
+}
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-shadow: 0 4px 18px #1d426008;
+}
+.header-inner {
+  max-width: 1400px;
+  margin: auto;
+  padding: 14px clamp(14px,3vw,32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: linear-gradient(145deg,#2478c8,#5bc0de);
+  color: white;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 5px 12px #2478c826;
+  font-size: 20px;
+}
+.brand-name { font-size: 16px; font-weight: 800; line-height: 1.3; }
+.brand-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.nav-link {
+  border: 0;
+  background: transparent;
+  color: #63758a;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-link:hover, .nav-link.active {
+  background: #eaf4ff;
+  color: var(--blue);
+}
+.menu-toggle { display: none; }
+.hero {
+  background: linear-gradient(115deg,#155da5,#2478c8 55%,#5bc0de);
+  color: #fff;
+  padding: 32px clamp(16px,4vw,42px);
+  position: relative;
+  overflow: hidden;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 35px solid #ffffff12;
+  border-radius: 50%;
+  right: -50px;
+  top: -130px;
+}
+.hero-inner {
+  max-width: 1320px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  color: #d7f6ff;
+}
+.hero h1 {
+  font-size: clamp(24px,3vw,34px);
+  font-weight: 800;
+  margin: 8px 0;
+}
+.hero p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #e8f7ff;
+  max-width: 680px;
+}
+.hero-mark {
+  height: 4px;
+  width: 54px;
+  border-radius: 9px;
+  background: var(--yellow);
+  margin-top: 18px;
+}
+main {
+  max-width: 1400px;
+  margin: auto;
+  padding: clamp(15px,3vw,30px);
+}
+.page { display: none; }
+.page.active { display: block; }
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.page-head h2 { font-size: 21px; font-weight: 800; }
+.page-head p { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.grid { display: grid; gap: 16px; }
+.stats {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  margin-bottom: 20px;
+}
+.two-col { grid-template-columns: minmax(0,1.6fr) minmax(260px,1fr); }
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(16px,2vw,23px);
+  box-shadow: 0 4px 18px #1d426008;
+  min-width: 0;
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 105px;
+}
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #eaf4ff;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+.stat:nth-child(2) .stat-icon { background: #e6f9fc; color: #168aa5; }
+.stat:nth-child(3) .stat-icon { background: #fff8df; color: #b88900; }
+.stat:nth-child(4) .stat-icon { background: #eaf8ef; color: #25844b; }
+.stat-label { font-size: 11px; color: var(--muted); }
+.stat-value {
+  font-size: 25px;
+  font-weight: 800;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+.btn {
+  border: 1px solid #dfe7f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #52647a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 40px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.btn:hover { background: #f4f8fc; }
+.btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.btn-primary:hover { background: var(--blue-dark); color: #fff; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #52647a;
+  margin: 0 0 7px;
+}
+.field {
+  width: 100%;
+  border: 1px solid #dfe7f0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  min-height: 42px;
+  background: #fff;
+  color: #243247;
+  outline: none;
+  font-size: 13px;
+}
+.field:focus { border-color: #70afe9; box-shadow: 0 0 0 3px #2478c81a; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+.drop {
+  border: 2px dashed #cbd9e8;
+  background: #f9fbfe;
+  border-radius: 14px;
+  padding: 27px 15px;
+  text-align: center;
+}
+.drop.drag { border-color: var(--blue); background: #edf6ff; }
+.file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid #edf1f6;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+.file-row .name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  font-weight: 700;
+}
+.status {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.status.error { color: #c03939; }
+.status.success { color: #21834a; }
+.hint {
+  background: #edf7ff;
+  border: 1px solid #d5eaff;
+  color: #42617c;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.table-wrap { width: 100%; overflow: auto; border-radius: 10px; }
+.table {
+  width: 100%;
+  min-width: 690px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.table th {
+  padding: 13px;
+  background: #f7f9fc;
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: .5px;
+  color: #7d8da1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.table td {
+  padding: 13px;
+  border-bottom: 1px solid #edf1f6;
+  vertical-align: middle;
+}
+.table tr:last-child td { border-bottom: 0; }
+.badge {
+  display: inline-block;
+  background: #e8f7ee;
+  color: #20834a;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+.badge.fail { background: #fdecec; color: #b42318; }
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 700;
+}
+.crumb button {
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-weight: 700;
+}
+.folder-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #edf1f6;
+  border-radius: 11px;
+  background: #fff;
+  text-align: left;
+}
+.folder-item:hover { background: #f2f8ff; border-color: #cce5ff; }
+.folder-item .ficon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #fff6d8;
+  color: #b88900;
+  flex-shrink: 0;
+}
+.folder-item .meta { min-width: 0; flex: 1; }
+.folder-item .meta strong {
+  font-size: 12px;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.folder-item .meta small {
+  font-size: 10px;
+  color: var(--muted);
+  display: block;
+  margin-top: 4px;
+}
+footer {
+  text-align: center;
+  padding: 22px 15px;
+  color: #8292a7;
+  font-size: 11px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+@media(max-width:950px) {
+  .header-inner { align-items: flex-start; }
+  .nav-link { padding: 10px; }
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media(max-width:680px) {
+  .header-inner { flex-wrap: wrap; }
+  .brand { flex: 1; }
+  .menu-toggle { display: inline-flex; }
+  .nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .nav.open { display: flex; }
+  .nav-link { width: 100%; justify-content: flex-start; }
+  .hero { padding-top: 25px; padding-bottom: 25px; }
+  .stats { gap: 10px; }
+  .stat { padding: 13px; gap: 10px; min-height: 90px; }
+  .stat-icon { width: 38px; height: 38px; font-size: 16px; }
+  .stat-value { font-size: 21px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .page-head h2 { font-size: 19px; }
+  .table { min-width: 640px; }
+}
+@media(max-width:380px) {
+  main { padding: 10px; }
+  .stats { grid-template-columns: 1fr; }
+  .stat { min-height: 75px; }
+  .brand-name { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+<div class="topline"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-cloud"></i></div>
+      <div>
+        <div class="brand-name">File Center</div>
+        <div class="brand-sub">Manajemen Digitalisasi Arsip Sekolah</div>
+      </div>
+    </div>
+
+    <button id="menuToggle" type="button" class="btn menu-toggle" aria-label="Buka navigasi">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav id="topNav" class="nav" aria-label="Navigasi utama">
+      <button type="button" class="nav-link active" data-page="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+      <button type="button" class="nav-link" data-page="upload"><i class="fa-solid fa-cloud-arrow-up"></i> Unggah Berkas</button>
+      <button type="button" class="nav-link" data-page="folders"><i class="fa-regular fa-folder-open"></i> Folder Google Drive</button>
+      <button type="button" class="nav-link" data-page="history"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Upload</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">ARSIP DIGITAL SEKOLAH</div>
+    <h1 id="heroTitle">Pusat Arsip Digital</h1>
+    <p id="heroText">Kelola, telusuri, dan unggah dokumen sekolah dalam satu tempat.</p>
+    <div class="hero-mark"></div>
+  </div>
+</section>
+
+<main>
+  <section id="page-dashboard" class="page active">
+    <div class="page-head">
+      <div><h2>Dashboard</h2><p>Ringkasan aktivitas arsip digital sekolah.</p></div>
+      <button type="button" class="btn btn-primary" id="dashboardRefresh"><i class="fa-solid fa-rotate"></i> Segarkan data</button>
+    </div>
+
+    <div class="grid stats">
+      <div class="card stat"><div class="stat-icon"><i class="fa-regular fa-file-lines"></i></div><div><div class="stat-label">Berkas di folder aktif</div><div id="statFiles" class="stat-value">—</div></div></div>
+      <div class="card stat"><div class="stat-icon"><i class="fa-regular fa-folder-open"></i></div><div><div class="stat-label">Folder di lokasi aktif</div><div id="statFolders" class="stat-value">—</div></div></div>
+      <div class="card stat"><div class="stat-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div><div><div class="stat-label">Unggahan hari ini</div><div id="statToday" class="stat-value">—</div></div></div>
+      <div class="card stat"><div class="stat-icon"><i class="fa-solid fa-database"></i></div><div><div class="stat-label">Ukuran di lokasi aktif</div><div id="statSize" class="stat-value">—</div></div></div>
+    </div>
+
+    <div class="grid two-col">
+      <div class="card">
+        <div class="page-head">
+          <div><h2 style="font-size:16px">Unggahan terbaru</h2><p>Diambil dari Google Sheets riwayat.</p></div>
+          <button type="button" class="btn" data-goto="history">Lihat riwayat <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div id="recentList"><p class="status">Memuat riwayat...</p></div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:16px;font-weight:800">Akses cepat</h2>
+        <p style="font-size:12px;color:var(--muted);margin:7px 0 18px">Pilih tindakan yang ingin dilakukan.</p>
+        <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:9px" data-goto="upload"><i class="fa-solid fa-cloud-arrow-up"></i> Unggah berkas</button>
+        <button type="button" class="btn" style="width:100%" data-goto="folders"><i class="fa-regular fa-folder-open"></i> Jelajahi folder</button>
+        <div class="hint" style="margin-top:18px">Aplikasi tidak meminta pengunjung login. Nama dan email pengunggah diisi sendiri dan tidak diverifikasi oleh Google.</div>
+      </div>
+    </div>
+    <p id="dashboardStatus" class="status" role="status"></p>
+  </section>
+
+  <section id="page-upload" class="page">
+    <div class="page-head"><div><h2>Unggah Berkas</h2><p>Isi identitas, pilih dokumen, lalu tentukan folder tujuan.</p></div></div>
+
+    <div class="grid two-col">
+      <div class="card">
+        <form id="uploadForm">
+          <div class="form-grid">
+            <div><label class="field-label" for="uploaderName">Nama pengunggah *</label><input id="uploaderName" class="field" maxlength="120" required placeholder="Nama lengkap"></div>
+            <div><label class="field-label" for="uploaderEmail">Email / kontak *</label><input id="uploaderEmail" class="field" maxlength="180" required placeholder="nama@email.com"></div>
+          </div>
+
+          <div style="margin-top:15px">
+            <label class="field-label" for="description">Keterangan unggahan</label>
+            <textarea id="description" class="field" rows="3" maxlength="500" placeholder="Contoh: Arsip kegiatan sekolah"></textarea>
+          </div>
+
+          <div style="margin-top:18px">
+            <div id="dropZone" class="drop">
+              <i class="fa-solid fa-cloud-arrow-up" style="font-size:30px;color:var(--blue)" aria-hidden="true"></i>
+              <p style="font-weight:800;margin:10px 0 5px">Tarik berkas ke sini</p>
+              <p style="font-size:11px;color:var(--muted);margin:0 0 13px">Atau pilih dari perangkat. Berkas dikirim bertahap sesuai kondisi koneksi.</p>
+              <label for="fileInput" class="btn btn-primary">Pilih berkas</label>
+            </div>
+
+            <input id="fileInput" type="file" multiple hidden aria-label="Pilih berkas yang akan diunggah">
+
+            <div id="fileList" style="margin-top:10px"><p style="font-size:12px;color:var(--muted)">Belum ada berkas dipilih.</p></div>
+          </div>
+
+          <div style="margin-top:18px">
+            <div class="field-label" id="targetFolderLabel">Folder tujuan *</div>
+            <div class="hint" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div><strong id="targetName">Memuat folder utama...</strong><div id="targetPath" style="font-size:11px;margin-top:4px">Google Drive</div></div>
+              <button type="button" id="chooseTarget" class="btn"><i class="fa-regular fa-folder-open"></i> Pilih folder</button>
+            </div>
+          </div>
+
+          <button id="uploadButton" type="submit" class="btn btn-primary" style="width:100%;margin-top:18px"><i class="fa-solid fa-cloud-arrow-up"></i> Unggah berkas</button>
+
+          <div id="uploadProgressWrap" class="hidden" style="margin-top:14px">
+            <div style="display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);margin-bottom:7px"><span id="uploadProgressLabel">Menyiapkan upload...</span><strong id="uploadProgressPercent">0%</strong></div>
+            <div style="height:9px;background:#e9eff6;border-radius:99px;overflow:hidden"><div id="uploadProgressBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .2s"></div></div>
+            <div id="uploadProgressDetail" style="font-size:10px;color:var(--muted);margin-top:6px">Menunggu...</div>
+          </div>
+          <p id="uploadStatus" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:16px;font-weight:800">Informasi unggahan</h2>
+        <div style="font-size:12px;color:#63758a;line-height:1.8;margin-top:15px">
+          <p><i class="fa-solid fa-circle-check" style="color:#21834a"></i> Riwayat disimpan ke Google Sheets.</p>
+          <p><i class="fa-solid fa-folder" style="color:var(--blue)"></i> Folder tujuan bisa dipilih hingga subfolder terdalam.</p>
+          <p><i class="fa-solid fa-shield-halved" style="color:#b88900"></i> Upload dikirim bertahap dengan percobaan ulang.</p>
+          <p><i class="fa-solid fa-user-pen" style="color:var(--blue)"></i> Identitas diisi sendiri oleh pengunggah.</p>
+        </div>
+        <div class="hint" style="margin-top:18px">Karena situs tanpa login, jangan unggah dokumen rahasia atau data pribadi sensitif. Akses anonim tetap bergantung pada kebijakan akun Google dan deployment Apps Script.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-folders" class="page">
+    <div class="page-head">
+      <div><h2>Folder Google Drive</h2><p>Jelajahi folder, subfolder, dan berkas yang dapat diakses backend.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" id="rootButton" class="btn"><i class="fa-solid fa-house"></i> Folder utama</button>
+        <button type="button" id="refreshFolders" class="btn btn-primary"><i class="fa-solid fa-rotate"></i> Segarkan</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px">
+        <div><div class="field-label">LOKASI SEKARANG</div><div id="breadcrumb" class="crumb"></div></div>
+        <label for="searchItems" class="sr-only">Cari file atau folder</label>
+        <input id="searchItems" class="field" style="max-width:320px" type="search" placeholder="Cari file atau folder...">
+      </div>
+      <p id="folderStatus" class="status" role="status"></p>
+      <div id="itemList" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:9px"><p class="status">Memuat Google Drive...</p></div>
+    </div>
+  </section>
+
+  <section id="page-history" class="page">
+    <div class="page-head">
+      <div><h2>Riwayat Upload</h2><p>Catatan dari spreadsheet Database File Center SD NEGERI 1 CANGKRING.</p></div>
+      <button type="button" id="refreshHistory" class="btn btn-primary"><i class="fa-solid fa-rotate"></i> Muat ulang</button>
+    </div>
+    <div class="card">
+      <p id="historyStatus" class="status" role="status"></p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Waktu</th><th>Nama pengirim</th><th>Email / kontak</th><th>Nama file</th><th>Folder tujuan</th><th>Ukuran</th><th>Status</th><th>File</th></tr></thead>
+          <tbody id="historyBody"><tr><td colspan="8">Memuat riwayat...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>File Center · Arsip Digital Sekolah</footer>
+
+<div id="folderModal" class="hidden" style="position:fixed;inset:0;z-index:80;background:#10243b80;padding:15px;display:none;align-items:center;justify-content:center">
+  <div class="card" style="width:min(560px,100%);max-height:85vh;overflow:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div><h2 style="font-size:17px;font-weight:800">Pilih folder tujuan</h2><p style="font-size:11px;color:var(--muted);margin-top:5px">Buka folder lalu pilih lokasi penyimpanan.</p></div>
+      <button type="button" id="closeModal" class="btn" aria-label="Tutup pemilih folder"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="hint" style="margin-top:14px"><div style="font-size:10px">LOKASI</div><strong id="pickerPath">Google Drive</strong></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button type="button" id="pickerRoot" class="btn"><i class="fa-solid fa-house"></i> Folder utama</button>
+      <button type="button" id="useCurrentFolder" class="btn btn-primary" style="margin-left:auto"><i class="fa-solid fa-check"></i> Pilih lokasi ini</button>
+    </div>
+    <div id="pickerList" style="margin-top:12px"></div>
+    <p id="pickerStatus" class="status" role="status"></p>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* =====================================================
+   KONFIGURASI API
+===================================================== */
+
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxJjIykI90fXCfqmOaDYb6XSGOdxEMYYZUApu1azQ1UV6Hhgnk7sPyPAgTI0y_cLguy/exec";
+
+const CHUNK_MIN_BYTES = 256 * 1024;
+const CHUNK_START_BYTES = 1024 * 1024;
+const CHUNK_MAX_BYTES = 4 * 1024 * 1024;
+const CHUNK_UNIT_BYTES = 256 * 1024;
+const MAX_CHUNK_RETRIES = 4;
+const STATUS_POLL_MS = 1000;
+const STATUS_POLL_LIMIT = 35;
+const MISSING_SESSION_RETRIES = 10;
+
+const $ = id => document.getElementById(id);
+
+const state = {
+  page: "dashboard",
+  items: [],
+  folderId: "",
+  path: [],
+  targetId: "",
+  targetName: "My Drive",
+  targetPath: [],
+  pickerId: "",
+  pickerPath: [],
+  files: [],
+  busy: false,
+  history: []
+};
+
+/* =====================================================
+   UTILITAS
+===================================================== */
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+function bytes(n) {
+  n = Number(n || 0);
+  if (n < 1024) return n + " B";
+  if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1048576).toFixed(2) + " MB";
+}
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function status(id, message, type = "") {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = message || "";
+  el.className = "status" + (type ? " " + type : "");
+}
+
+function makeUploadId() {
+  if (window.crypto && typeof window.crypto.randomUUID === "function") {
+    return window.crypto.randomUUID();
+  }
+  return "upload_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+}
+
+function setUploadProgress(percent, label, detail = "") {
+  const value = Math.max(0, Math.min(100, Number(percent) || 0));
+  $("uploadProgressWrap").classList.remove("hidden");
+  $("uploadProgressBar").style.width = value + "%";
+  $("uploadProgressPercent").textContent = Math.round(value) + "%";
+  $("uploadProgressLabel").textContent = label || "Mengunggah...";
+  $("uploadProgressDetail").textContent = detail;
+}
+
+/* =====================================================
+   GET API DENGAN JSONP
+   JSONP digunakan karena respons lintas domain Apps Script
+   dapat diblokir jika dibaca menggunakan fetch.
+===================================================== */
+
+function apiGet(params) {
+  return new Promise((resolve, reject) => {
+    const callbackName = "gas_cb_" + Date.now() + "_" +
+      Math.random().toString(36).slice(2);
+
+    const script = document.createElement("script");
+    let settled = false;
+
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(new Error("Waktu tunggu API habis. Periksa deployment Apps Script."));
+    }, 25000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      try { delete window[callbackName]; } catch (_) {}
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+
+    window[callbackName] = data => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+
+      if (!data || data.success === false) {
+        reject(new Error(data?.message || "Permintaan API gagal."));
+        return;
+      }
+
+      resolve(data);
+    };
+
+    script.onerror = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(new Error("Gagal memuat respons Apps Script. Periksa URL dan akses deployment."));
+    };
+
+    const query = new URLSearchParams();
+    Object.entries(params || {}).forEach(([key, value]) => {
+      query.set(key, String(value ?? ""));
+    });
+    query.set("callback", callbackName);
+    query.set("_", String(Date.now()));
+
+    script.src = GAS_URL + "?" + query.toString();
+    document.body.appendChild(script);
+  });
+}
+
+/* =====================================================
+   POST API
+   Body memakai parameter payload yang dibaca oleh readBody_()
+   pada Apps Script. Respons POST tidak dibaca karena no-cors.
+===================================================== */
+
+async function apiPost(payload) {
+  const body = new URLSearchParams();
+  body.set("payload", JSON.stringify(payload));
+
+  await fetch(GAS_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    body: body.toString()
+  });
+}
+
+/* =====================================================
+   STATUS UPLOAD
+===================================================== */
+
+async function getUploadStatus(uploadId) {
+  const response = await apiGet({
+    action: "uploadStatus",
+    uploadId: uploadId
+  });
+  return response.data || {};
+}
+
+async function waitForUploadStatus(uploadId, predicate, description) {
+  let missingCount = 0;
+  let lastMessage = "";
+
+  for (let i = 0; i < STATUS_POLL_LIMIT; i++) {
+    try {
+      const current = await getUploadStatus(uploadId);
+
+      if (current.state === "failed" || current.status === "Gagal") {
+        throw new Error(current.message || "Upload dinyatakan gagal oleh backend.");
+      }
+
+      if (predicate(current)) return current;
+      missingCount = 0;
+      lastMessage = "";
+
+    } catch (error) {
+      const message = String(error?.message || error);
+      lastMessage = message;
+
+      if (/sesi upload tidak ditemukan|session not found/i.test(message)) {
+        missingCount++;
+        if (missingCount >= MISSING_SESSION_RETRIES) {
+          throw new Error(
+            "Sesi upload belum ditemukan. Periksa eksekusi startUpload di Apps Script. " +
+            "Detail: " + message
+          );
+        }
+      } else {
+        throw error;
+      }
+    }
+
+    await sleep(STATUS_POLL_MS);
+  }
+
+  throw new Error(
+    "Waktu tunggu habis saat " + description +
+    (lastMessage ? ". " + lastMessage : "")
+  );
+}
+
+/* =====================================================
+   BACA CHUNK SEBAGAI BASE64
+===================================================== */
+
+function readBlobAsBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const result = String(reader.result || "");
+      const comma = result.indexOf(",");
+      resolve(comma >= 0 ? result.slice(comma + 1) : result);
+    };
+
+    reader.onerror = () => reject(new Error("Gagal membaca bagian berkas."));
+    reader.readAsDataURL(blob);
+  });
+}
+
+function adjustChunkSize(currentSize, durationMs) {
+  let next = currentSize;
+
+  if (durationMs < 1200) next += CHUNK_UNIT_BYTES;
+  if (durationMs > 5000) next -= CHUNK_UNIT_BYTES;
+
+  next = Math.max(CHUNK_MIN_BYTES, Math.min(CHUNK_MAX_BYTES, next));
+
+  return Math.round(next / CHUNK_UNIT_BYTES) * CHUNK_UNIT_BYTES;
+}
+
+/* =====================================================
+   KIRIM CHUNK DENGAN RETRY
+===================================================== */
+
+async function sendChunkWithRetry(file, uploadId, offset, chunk, totalSize, index, count) {
+  let lastError;
+
+  for (let attempt = 1; attempt <= MAX_CHUNK_RETRIES; attempt++) {
+    const startedAt = Date.now();
+
+    try {
+      const chunkBase64 = await readBlobAsBase64(chunk);
+
+      await apiPost({
+        action: "uploadChunk",
+        uploadId: uploadId,
+        offset: offset,
+        totalSize: totalSize,
+        chunkSize: chunk.size,
+        chunkBase64: chunkBase64
+      });
+
+      const confirmed = await waitForUploadStatus(
+        uploadId,
+        current => Number(current.nextOffset || 0) >= offset + chunk.size,
+        "konfirmasi bagian " + index + " dari " + count
+      );
+
+      return {
+        durationMs: Date.now() - startedAt,
+        status: confirmed
+      };
+
+    } catch (error) {
+      lastError = error;
+
+      if (attempt < MAX_CHUNK_RETRIES) {
+        setUploadProgress(
+          (offset / Math.max(totalSize, 1)) * 100,
+          "Mencoba ulang bagian " + index + "/" + count,
+          "Percobaan " + attempt + " gagal: " + error.message
+        );
+
+        await sleep(Math.min(1000 * attempt, 4000));
+      }
+    }
+  }
+
+  throw new Error(
+    "Bagian " + index + "/" + count + " gagal: " +
+    (lastError?.message || "Koneksi gagal.")
+  );
+}
+
+/* =====================================================
+   UPLOAD BERTAHAP SATU FILE
+===================================================== */
+
+async function uploadFileInChunks(file, metadata, fileNumber, totalFiles) {
+  const uploadId = makeUploadId();
+
+  setUploadProgress(
+    0,
+    "Menyiapkan " + file.name,
+    bytes(file.size) + " · berkas " + fileNumber + "/" + totalFiles
+  );
+
+  await apiPost({
+    action: "startUpload",
+    uploadId: uploadId,
+    name: metadata.name,
+    email: metadata.email,
+    description: metadata.description,
+    fileName: file.name,
+    mimeType: file.type || "application/octet-stream",
+    size: file.size,
+    folderId: metadata.folderId,
+    folderName: metadata.folderName,
+    folderPath: metadata.folderPath
+  });
+
+  await waitForUploadStatus(
+    uploadId,
+    current => current.initialized === true &&
+      (current.state === "ready" || current.state === "uploading"),
+    "menyiapkan sesi upload"
+  );
+
+  let offset = 0;
+  let chunkSize = CHUNK_START_BYTES;
+  let chunkIndex = 0;
+
+  while (offset < file.size) {
+    chunkIndex++;
+
+    const end = Math.min(offset + chunkSize, file.size);
+    const chunk = file.slice(offset, end);
+    const count = Math.ceil(file.size / chunkSize);
+
+    setUploadProgress(
+      (offset / file.size) * 100,
+      "Mengunggah " + file.name,
+      bytes(offset) + " dari " + bytes(file.size) +
+        " · bagian " + chunkIndex + " · ukuran " + bytes(chunk.size)
+    );
+
+    const result = await sendChunkWithRetry(
+      file, uploadId, offset, chunk, file.size, chunkIndex, count
+    );
+
+    offset = end;
+    chunkSize = adjustChunkSize(chunkSize, result.durationMs);
+  }
+
+  await apiPost({
+    action: "finishUpload",
+    uploadId: uploadId
+  });
+
+  const finished = await waitForUploadStatus(
+    uploadId,
+    current => current.completed === true &&
+      current.state === "complete" &&
+      current.logged === true,
+    "memastikan file selesai disimpan dan dicatat"
+  );
+
+  return finished;
+}
+
+/* =====================================================
+   NAVIGASI
+===================================================== */
+
+function setPage(page) {
+  state.page = page;
+
+  document.querySelectorAll(".page").forEach(element => {
+    element.classList.toggle("active", element.id === "page-" + page);
+  });
+
+  document.querySelectorAll(".nav-link").forEach(element => {
+    element.classList.toggle("active", element.dataset.page === page);
+  });
+
+  $("topNav").classList.remove("open");
+
+  const titles = {
+    dashboard: ["Pusat Arsip Digital", "Kelola, telusuri, dan unggah dokumen sekolah dalam satu tempat."],
+    upload: ["Unggah Berkas", "Kirim dokumen dan catat identitas pengunggah."],
+    folders: ["Folder Google Drive", "Telusuri folder dan subfolder."],
+    history: ["Riwayat Upload", "Pantau riwayat berkas yang tercatat."]
+  };
+
+  $("heroTitle").textContent = titles[page][0];
+  $("heroText").textContent = titles[page][1];
+
+  if (page === "folders") loadFolder(state.folderId, state.path);
+  if (page === "history") loadHistory();
+  if (page === "dashboard") refreshDashboard();
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => setPage(button.dataset.page));
+});
+
+document.querySelectorAll("[data-goto]").forEach(button => {
+  button.addEventListener("click", () => setPage(button.dataset.goto));
+});
+
+$("menuToggle").addEventListener("click", () => {
+  $("topNav").classList.toggle("open");
+});
+
+/* =====================================================
+   BREADCRUMB FOLDER
+===================================================== */
+
+function renderBreadcrumb(target = "main") {
+  const path = target === "picker" ? state.pickerPath : state.path;
+  const element = $(target === "picker" ? "pickerPath" : "breadcrumb");
+
+  if (target === "picker") {
+    element.textContent = path.map(item => item.name).join(" / ") || "Folder utama";
+    return;
+  }
+
+  element.innerHTML =
+    '<button type="button" data-root-crumb>Folder utama</button>' +
+    path.map((item, index) =>
+      '<span style="color:#9aa8b8">/</span>' +
+      '<button type="button" data-crumb="' + index + '">' + esc(item.name) + '</button>'
+    ).join("");
+
+  element.querySelector("[data-root-crumb]").onclick = () => loadFolder("", []);
+
+  element.querySelectorAll("[data-crumb]").forEach(button => {
+    button.onclick = () => {
+      const index = Number(button.dataset.crumb);
+      loadFolder(path[index].id, path.slice(0, index + 1));
+    };
+  });
+}
+
+/* =====================================================
+   MEMUAT ISI GOOGLE DRIVE
+===================================================== */
+
+async function loadFolder(id = "", path = []) {
+  state.folderId = id || "";
+  state.path = path;
+
+  renderBreadcrumb();
+  $("itemList").innerHTML = '<p class="status">Memuat isi folder...</p>';
+
+  try {
+    const response = await apiGet({
+      action: "listDrive",
+      folderId: id || ""
+    });
+
+    state.items = response.data || [];
+    renderItems();
+
+    status("folderStatus", state.items.length + " item ditemukan.", "success");
+
+    $("statFiles").textContent = state.items.filter(item => !item.isFolder).length;
+    $("statFolders").textContent = state.items.filter(item => item.isFolder).length;
+    $("statSize").textContent = bytes(
+      state.items.reduce((total, item) => total + Number(item.size || 0), 0)
+    );
+
+    $("targetName").textContent = state.targetName;
+    $("targetPath").textContent =
+      state.targetPath.map(item => item.name).join(" / ") || "Folder utama aplikasi";
+
+  } catch (error) {
+    $("itemList").innerHTML = "";
+    status("folderStatus", error.message, "error");
+    status("dashboardStatus", error.message, "error");
+  }
+}
+
+function renderItems() {
+  const query = $("searchItems").value.trim().toLowerCase();
+
+  const items = state.items
+    .filter(item => String(item.name || "").toLowerCase().includes(query))
+    .sort((a, b) =>
+      Number(b.isFolder) - Number(a.isFolder) ||
+      String(a.name || "").localeCompare(String(b.name || ""))
+    );
+
+  if (!items.length) {
+    $("itemList").innerHTML =
+      '<p class="status">Folder ini kosong atau tidak ada hasil pencarian.</p>';
+    return;
+  }
+
+  $("itemList").innerHTML = items.map((item, index) => `
+    <div class="folder-item">
+      <div class="ficon">
+        <i class="fa-solid ${item.isFolder ? "fa-folder" : "fa-file-lines"}"></i>
+      </div>
+      <div class="meta">
+        <strong>${esc(item.name)}</strong>
+        <small>${item.isFolder ? "Folder" : bytes(item.size) + " · " + esc(item.mimeType || "Berkas")}</small>
+      </div>
+      ${
+        item.isFolder
+          ? `<button type="button" class="btn" data-open="${index}" aria-label="Buka folder ${esc(item.name)}"><i class="fa-solid fa-chevron-right"></i></button>`
+          : `<a class="btn" href="${esc(item.downloadUrl || item.webUrl || "#")}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka</a>`
+      }
+    </div>
+  `).join("");
+
+  $("itemList").querySelectorAll("[data-open]").forEach(button => {
+    button.onclick = () => {
+      const item = items[Number(button.dataset.open)];
+      loadFolder(item.id, [...state.path, { id: item.id, name: item.name }]);
+    };
+  });
+}
+
+$("searchItems").addEventListener("input", renderItems);
+$("rootButton").addEventListener("click", () => loadFolder("", []));
+$("refreshFolders").addEventListener("click", () => loadFolder(state.folderId, state.path));
+
+/* =====================================================
+   PILIH FILE — SATU INPUT SAJA
+===================================================== */
+
+function chooseFiles(fileList) {
+  for (const file of [...fileList]) {
+    const exists = state.files.some(existing =>
+      existing.name === file.name &&
+      existing.size === file.size &&
+      existing.lastModified === file.lastModified
+    );
+
+    if (!exists) state.files.push(file);
+  }
+
+  renderFiles();
+}
+
+function renderFiles() {
+  $("fileList").innerHTML = state.files.length
+    ? state.files.map((file, index) => `
+        <div class="file-row">
+          <div style="min-width:0">
+            <div class="name">${esc(file.name)}</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px">${bytes(file.size)}</div>
+          </div>
+          <button type="button" class="btn" data-remove="${index}" aria-label="Hapus berkas ${esc(file.name)}">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join("")
+    : '<p style="font-size:12px;color:var(--muted)">Belum ada berkas dipilih.</p>';
+
+  $("fileList").querySelectorAll("[data-remove]").forEach(button => {
+    button.onclick = () => {
+      state.files.splice(Number(button.dataset.remove), 1);
+      renderFiles();
+    };
+  });
+}
+
+$("fileInput").addEventListener("change", event => {
+  chooseFiles(event.target.files);
+  event.target.value = "";
+});
+
+$("dropZone").addEventListener("dragover", event => {
+  event.preventDefault();
+  $("dropZone").classList.add("drag");
+});
+
+$("dropZone").addEventListener("dragleave", () => {
+  $("dropZone").classList.remove("drag");
+});
+
+$("dropZone").addEventListener("drop", event => {
+  event.preventDefault();
+  $("dropZone").classList.remove("drag");
+  chooseFiles(event.dataTransfer.files);
+});
+
+/* =====================================================
+   MODAL PEMILIH FOLDER
+===================================================== */
+
+async function openPicker(id = "", path = []) {
+  state.pickerId = id || "";
+  state.pickerPath = path;
+
+  renderBreadcrumb("picker");
+  $("folderModal").classList.remove("hidden");
+  $("folderModal").style.display = "flex";
+  $("pickerList").innerHTML = '<p class="status">Memuat folder...</p>';
+  status("pickerStatus", "");
+
+  try {
+    const response = await apiGet({
+      action: "listDrive",
+      folderId: id || "",
+      foldersOnly: "1"
+    });
+
+    const folders = (response.data || []).filter(item => item.isFolder);
+
+    $("pickerList").innerHTML = folders.length
+      ? folders.map((item, index) => `
+          <button type="button" class="folder-item" data-pick="${index}" style="margin-top:7px">
+            <div class="ficon"><i class="fa-solid fa-folder"></i></div>
+            <div class="meta"><strong>${esc(item.name)}</strong><small>Buka subfolder</small></div>
+            <i class="fa-solid fa-chevron-right" style="color:#8ca0b5"></i>
+          </button>
+        `).join("")
+      : '<p class="status">Tidak ada subfolder. Kamu tetap bisa memilih lokasi ini.</p>';
+
+    $("pickerList").querySelectorAll("[data-pick]").forEach(button => {
+      button.onclick = () => {
+        const item = folders[Number(button.dataset.pick)];
+        openPicker(item.id, [...state.pickerPath, { id: item.id, name: item.name }]);
+      };
+    });
+
+  } catch (error) {
+    $("pickerList").innerHTML = "";
+    status("pickerStatus", error.message, "error");
+  }
+}
+
+$("chooseTarget").addEventListener("click", () => {
+  openPicker(state.targetId, state.targetPath);
+});
+
+$("closeModal").addEventListener("click", () => {
+  $("folderModal").style.display = "none";
+  $("folderModal").classList.add("hidden");
+});
+
+$("pickerRoot").addEventListener("click", () => openPicker("", []));
+
+$("useCurrentFolder").addEventListener("click", () => {
+  state.targetId = state.pickerId;
+  state.targetPath = [...state.pickerPath];
+  state.targetName = state.pickerPath.length
+    ? state.pickerPath[state.pickerPath.length - 1].name
+    : "Folder utama aplikasi";
+
+  $("targetName").textContent = state.targetName;
+  $("targetPath").textContent =
+    state.pickerPath.map(item => item.name).join(" / ") || "Folder utama aplikasi";
+
+  $("folderModal").style.display = "none";
+  $("folderModal").classList.add("hidden");
+});
+
+/* =====================================================
+   FORM UPLOAD
+===================================================== */
+
+$("uploadForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (state.busy) return;
+
+  const name = $("uploaderName").value.trim();
+  const email = $("uploaderEmail").value.trim();
+  const description = $("description").value.trim();
+
+  if (!name || !email) {
+    status("uploadStatus", "Nama dan email/kontak wajib diisi.", "error");
+    return;
+  }
+
+  if (!state.files.length) {
+    status("uploadStatus", "Pilih setidaknya satu berkas.", "error");
+    return;
+  }
+
+  state.busy = true;
+  $("uploadButton").disabled = true;
+  $("fileInput").disabled = true;
+
+  const filesToUpload = [...state.files];
+  const failedFiles = [];
+  let successCount = 0;
+
+  try {
+    for (let i = 0; i < filesToUpload.length; i++) {
+      const file = filesToUpload[i];
+
+      const metadata = {
+        name,
+        email,
+        description,
+        folderId: state.targetId || "",
+        folderName: state.targetName,
+        folderPath: state.targetPath.map(item => item.name).join(" / ")
+      };
+
+      status(
+        "uploadStatus",
+        "Memulai upload " + (i + 1) + "/" + filesToUpload.length + ": " + file.name
+      );
+
+      try {
+        await uploadFileInChunks(file, metadata, i + 1, filesToUpload.length);
+        successCount++;
+      } catch (error) {
+        failedFiles.push(file);
+        status("uploadStatus", file.name + ": " + error.message, "error");
+      }
+    }
+
+    state.files = failedFiles;
+    renderFiles();
+
+    await loadHistory();
+    await loadFolder(state.folderId, state.path);
+
+    if (successCount > 0 && failedFiles.length === 0) {
+      $("description").value = "";
+
+      setUploadProgress(
+        100,
+        "Semua upload selesai",
+        successCount + " berkas dikonfirmasi selesai dan dicatat."
+      );
+
+      status(
+        "uploadStatus",
+        successCount + " berkas berhasil diunggah dan dikonfirmasi selesai.",
+        "success"
+      );
+
+    } else if (successCount > 0) {
+      status(
+        "uploadStatus",
+        successCount + " berhasil, " + failedFiles.length +
+        " belum selesai. Berkas gagal tetap ada di daftar.",
+        "error"
+      );
+
+    } else {
+      status(
+        "uploadStatus",
+        "Belum ada berkas yang berhasil dikonfirmasi. Periksa Executions di Apps Script.",
+        "error"
+      );
+    }
+
+  } catch (error) {
+    status("uploadStatus", error.message || "Upload gagal.", "error");
+
+  } finally {
+    state.busy = false;
+    $("uploadButton").disabled = false;
+    $("fileInput").disabled = false;
+  }
+});
+
+/* =====================================================
+   RIWAYAT UPLOAD
+===================================================== */
+
+function formatDate(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  return isNaN(date.getTime())
+    ? String(value)
+    : date.toLocaleString("id-ID");
+}
+
+async function loadHistory() {
+  $("historyBody").innerHTML = '<tr><td colspan="8">Memuat riwayat...</td></tr>';
+
+  try {
+    const response = await apiGet({ action: "list" });
+    state.history = response.data || [];
+
+    $("historyBody").innerHTML = state.history.length
+      ? state.history.map(item => `
+          <tr>
+            <td>${esc(item.waktu || "—")}</td>
+            <td>${esc(item.nama || "—")}</td>
+            <td>${esc(item.email || "—")}</td>
+            <td>${esc(item.namaFile || "—")}</td>
+            <td>${esc(item.folderTujuan || "—")}</td>
+            <td>${esc(bytes(item.ukuranByte))}</td>
+            <td><span class="badge ${item.status === "Gagal" ? "fail" : ""}">${esc(item.status || "Menunggu")}</span></td>
+            <td>${item.fileUrl ? `<a href="${esc(item.fileUrl)}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800">Buka</a>` : "—"}</td>
+          </tr>
+        `).join("")
+      : '<tr><td colspan="8">Belum ada riwayat unggahan.</td></tr>';
+
+    const today = new Date().toLocaleDateString("id-ID");
+    $("statToday").textContent = state.history.filter(item => {
+      if (!item.waktu) return false;
+      const parsed = new Date(item.waktu);
+      return !isNaN(parsed.getTime()) &&
+        parsed.toLocaleDateString("id-ID") === today;
+    }).length;
+
+    status("historyStatus", state.history.length + " catatan ditemukan.", "success");
+    renderRecent();
+
+  } catch (error) {
+    $("historyBody").innerHTML =
+      '<tr><td colspan="8">' + esc(error.message) + '</td></tr>';
+    status("historyStatus", error.message, "error");
+  }
+}
+
+function renderRecent() {
+  const rows = state.history.slice(0, 5);
+
+  $("recentList").innerHTML = rows.length
+    ? rows.map(item => `
+        <div class="file-row">
+          <div style="min-width:0;flex:1">
+            <div class="name">${esc(item.namaFile || "Berkas")}</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px">
+              ${esc(item.nama || "—")} · ${esc(item.waktu || "—")}
+            </div>
+          </div>
+          <span class="badge ${item.status === "Gagal" ? "fail" : ""}">${esc(item.status || "Menunggu")}</span>
+        </div>
+      `).join("")
+    : '<p class="status">Belum ada riwayat.</p>';
+}
+
+/* =====================================================
+   DASHBOARD DAN INISIALISASI
+===================================================== */
+
+async function refreshDashboard() {
+  await loadFolder(state.folderId, state.path);
+  await loadHistory();
+}
+
+$("refreshHistory").addEventListener("click", loadHistory);
+$("dashboardRefresh").addEventListener("click", refreshDashboard);
+
+(async function init() {
+  try {
+    await loadFolder("", []);
+    await loadHistory();
+
+    state.targetName = "Folder utama aplikasi";
+    $("targetName").textContent = state.targetName;
+    $("targetPath").textContent = "Google Drive";
+  } catch (error) {
+    status("dashboardStatus", error.message, "error");
+  }
+})();
+</script>
+</body>
+</html>
