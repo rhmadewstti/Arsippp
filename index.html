@@ -546,7 +546,7 @@ footer {
           <p><i class="fa-solid fa-shield-halved" style="color:#b88900"></i> Upload dikirim bertahap dengan percobaan ulang.</p>
           <p><i class="fa-solid fa-user-pen" style="color:var(--blue)"></i> Identitas diisi sendiri oleh pengunggah.</p>
         </div>
-        <div class="hint" style="margin-top:18px">Karena situs tanpa login, jangan unggah dokumen rahasia atau data pribadi sensitif. Akses anonim tetap bergantung pada kebijakan akun Google dan deployment Apps Script.</div>
+        <div class="hint" style="margin-top:18px">Karena situs tanpa login, harap tunggu hingga proses pengunggahan file selesai.</div>
       </div>
     </div>
   </section>
@@ -613,9 +613,7 @@ footer {
    KONFIGURASI API
 ===================================================== */
 
-const GAS_URL = "https://script.google.com/macros/s/AKfycbxJjIykI90fXCfqmOaDYb6XSGOdxEMYYZUApu1azQ1UV6Hhgnk7sPyPAgTI0y_cLguy/exec";
-
-const CHUNK_MIN_BYTES = 256 * 1024;
+const GAS_URL="https://script.google.com/macros/s/AKfycbxJjIykI90fXCfqmOaDYb6XSGOdxEMYYZUApu1azQ1UV6Hhgnk7sPyPAgTI0y_cLguy/exec";
 const CHUNK_START_BYTES = 1024 * 1024;
 const CHUNK_MAX_BYTES = 4 * 1024 * 1024;
 const CHUNK_UNIT_BYTES = 256 * 1024;
@@ -696,55 +694,37 @@ function setUploadProgress(percent, label, detail = "") {
 ===================================================== */
 
 function apiGet(params) {
-  return new Promise((resolve, reject) => {
-    const callbackName = "gas_cb_" + Date.now() + "_" +
-      Math.random().toString(36).slice(2);
+  return new Promise(async (resolve, reject) => {
 
-    const script = document.createElement("script");
-    let settled = false;
+    try {
 
-    const timer = setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      reject(new Error("Waktu tunggu API habis. Periksa deployment Apps Script."));
-    }, 25000);
+      const url = GAS_URL + "?" + new URLSearchParams(params).toString();
 
-    function cleanup() {
-      clearTimeout(timer);
-      try { delete window[callbackName]; } catch (_) {}
-      if (script.parentNode) script.parentNode.removeChild(script);
-    }
+      const res = await fetch(url,{
+        method:"GET",
+        redirect:"follow",
+        credentials:"omit",
+        cache:"no-store"
+      });
 
-    window[callbackName] = data => {
-      if (settled) return;
-      settled = true;
-      cleanup();
+      if(!res.ok){
+        throw new Error("HTTP "+res.status);
+      }
 
-      if (!data || data.success === false) {
-        reject(new Error(data?.message || "Permintaan API gagal."));
-        return;
+      const data = await res.json();
+
+      if(data.success===false){
+        throw new Error(data.message||"API gagal");
       }
 
       resolve(data);
-    };
 
-    script.onerror = () => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      reject(new Error("Gagal memuat respons Apps Script. Periksa URL dan akses deployment."));
-    };
+    }catch(err){
 
-    const query = new URLSearchParams();
-    Object.entries(params || {}).forEach(([key, value]) => {
-      query.set(key, String(value ?? ""));
-    });
-    query.set("callback", callbackName);
-    query.set("_", String(Date.now()));
+      reject(err);
 
-    script.src = GAS_URL + "?" + query.toString();
-    document.body.appendChild(script);
+    }
+
   });
 }
 
@@ -758,14 +738,15 @@ async function apiPost(payload) {
   const body = new URLSearchParams();
   body.set("payload", JSON.stringify(payload));
 
-  await fetch(GAS_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+await fetch(GAS_URL,{
+    method:"POST",
+    redirect:"follow",
+    mode:"no-cors",
+    headers:{
+        "Content-Type":"application/x-www-form-urlencoded"
     },
-    body: body.toString()
-  });
+    body:body.toString()
+});
 }
 
 /* =====================================================
